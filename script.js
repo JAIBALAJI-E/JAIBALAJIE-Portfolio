@@ -96,6 +96,7 @@
         /* ---------------- Typing effect ---------------- */
         const typingEl = $('#typing-element');
         const roles = [
+            'Software Developer',
             'Machine Learning Intern',
             'NLP & RAG Developer',
             'Deep Learning Enthusiast',

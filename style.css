@@ -863,7 +863,7 @@ strong { font-weight: 600; color: var(--ink); }
 .filter-btn.active .count { background: rgba(255, 255, 255, 0.18); color: inherit; }
 [data-theme="dark"] .filter-btn.active .count { background: rgba(0, 0, 0, 0.15); }
 
-.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.projects-grid { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 
 .project { display: flex; flex-direction: column; position: relative; overflow: hidden; }
 .project::before {
@@ -928,6 +928,11 @@ strong { font-weight: 600; color: var(--ink); }
 [data-theme="dark"] .status-live { color: #4ade80; }
 .status-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: blink 1.4s steps(1) infinite; }
 
+.project-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.1rem; }
+.project-links a { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.92rem; font-weight: 600; color: var(--accent); }
+.project-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.project-links svg { width: 15px; height: 15px; }
+
 .projects-more { display: flex; justify-content: center; margin-top: 2.5rem; }
 
 /* ==========================================================================
@@ -952,16 +957,17 @@ strong { font-weight: 600; color: var(--ink); }
 .cert-icon svg, .leadership-icon svg { width: 21px; height: 21px; }
 .cert-highlight .cert-icon { background: var(--teal-soft); color: var(--teal); }
 .cert-logo:not(.no-logo) {
-    width: 76px;
-    height: 76px;
-    padding: 6px;
-    border-radius: 16px;
-    background: #ffffff;
-    border: 1px solid var(--border);
+    width: 132px;
+    height: auto;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #000;
 }
-.cert-logo img { width: 100%; height: 100%; object-fit: contain; }
+.cert-logo img { display: block; width: 100%; height: auto; }
 .cert-logo:not(.no-logo) svg, .cert-logo:not(.no-logo) i { display: none; }
 .cert-issuer { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+
+.cert-grade { display: inline-block; margin-bottom: 0.4rem; font-size: 0.78rem; font-weight: 500; color: var(--teal); }
 
 .leadership { display: flex; gap: 1.25rem; align-items: flex-start; }
 .leadership h3 { font-size: 1.15rem; font-weight: 600; margin: 0.15rem 0 0.4rem; }
@@ -1168,6 +1174,7 @@ strong { font-weight: 600; color: var(--ink); }
     .bento-photo { min-height: 0; aspect-ratio: 4 / 5; max-height: 460px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .projects-grid, .skills-grid, .certs-grid { grid-template-columns: 1fr; }
+    .cert-logo:not(.no-logo) { width: 88px; border-radius: 7px; }
     .tl-top { flex-direction: column; gap: 0.5rem; }
     .timeline::before { left: 19px; }
     .tl-item { grid-template-columns: 40px 1fr; gap: 0.9rem; }
