@@ -1113,12 +1113,17 @@ strong { font-weight: 600; color: var(--ink); }
 /* ==========================================================================
    Reveal on scroll
    ========================================================================== */
-.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
-.js .reveal.is-visible { opacity: 1; transform: none; }
+.js .reveal { transform: translateY(16px); transition: transform 0.5s var(--ease); }
+.js .reveal.is-visible { transform: none; }
 
 /* ==========================================================================
    Responsive
    ========================================================================== */
+@media (min-width: 961px) and (max-width: 1240px) {
+    .chip-a { left: -5%; }
+    .chip-b { right: 0; }
+}
+
 @media (max-width: 1080px) {
     .nav-link { padding: 0.5rem 0.6rem; }
     .projects-grid { grid-template-columns: repeat(2, 1fr); }
